@@ -349,6 +349,192 @@
 
     </div>
 
+    <!-- Account Content Preferences Modal -->
+    
+    <div class="modal fade" id="preferencesModal" tabindex="-1">
+    
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable preferences-dialog">
+    
+            <div class="modal-content">
+    
+                <div class="modal-header">
+    
+                    <div>
+                        <h5 class="modal-title">
+                            Content Preferences
+                        </h5>
+    
+                        <small class="text-muted" id="preferencesAccountName"></small>
+                    </div>
+    
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    
+                </div>
+    
+                <form id="preferencesForm" class="preferences-form">
+    
+                    <div class="modal-body">
+    
+                        <input type="hidden" id="preferencesAccountId">
+    
+                        <div class="mb-3">
+                            <label class="form-label">Main Niche</label>
+    
+                            <input type="text" class="form-control" id="prefNiche"
+                                placeholder="Example: Lifestyle, Nature, Photography">
+                        </div>
+    
+                        <div class="mb-3">
+                            <label class="form-label">Target Audience</label>
+    
+                            <textarea class="form-control" id="prefAudience" rows="2"
+                                placeholder="Describe the audience you want to reach."></textarea>
+                        </div>
+    
+                        <div class="mb-3">
+                            <label class="form-label">Content Style</label>
+    
+                            <textarea class="form-control" id="prefStyle" rows="2"
+                                placeholder="Example: Funny, relatable, aesthetic, informative"></textarea>
+                        </div>
+    
+                        <div class="row g-3">
+    
+                            <div class="col-md-6">
+    
+                                <label class="form-label">Preferred Language</label>
+    
+                                <input type="text" class="form-control" id="prefLanguage" value="English">
+    
+                            </div>
+    
+                            <div class="col-md-6">
+    
+                                <label class="form-label">Preferred Tone</label>
+    
+                                <select class="form-select" id="prefTone">
+                                    <option value="natural">Natural</option>
+                                    <option value="funny">Funny</option>
+                                    <option value="professional">Professional</option>
+                                    <option value="friendly">Friendly</option>
+                                    <option value="emotional">Emotional</option>
+                                    <option value="inspirational">Inspirational</option>
+                                    <option value="aesthetic">Aesthetic</option>
+                                    <option value="sarcastic">Sarcastic</option>
+                                </select>
+    
+                            </div>
+    
+                        </div>
+    
+                        <div class="mb-3 mt-3">
+    
+                            <label class="form-label">
+                                Content Categories
+                            </label>
+    
+                            <textarea class="form-control" id="prefCategories" rows="2"
+                                placeholder="Example: Nature, Flowers, Travel, Photography"></textarea>
+    
+                            <small class="text-muted">
+                                Separate categories with commas.
+                            </small>
+    
+                        </div>
+    
+                        <div class="mb-3">
+    
+                            <label class="form-label">
+                                Preferred Formats
+                            </label>
+    
+                            <div class="d-flex flex-wrap gap-3">
+    
+                                <label>
+                                    <input type="checkbox" name="prefFormats" value="post" checked>
+                                    Post
+                                </label>
+    
+                                <label>
+                                    <input type="checkbox" name="prefFormats" value="reel" checked>
+                                    Reel
+                                </label>
+    
+                                <label>
+                                    <input type="checkbox" name="prefFormats" value="story" checked>
+                                    Story
+                                </label>
+    
+                                <label>
+                                    <input type="checkbox" name="prefFormats" value="carousel">
+                                    Carousel
+                                </label>
+    
+                            </div>
+    
+                        </div>
+    
+                        <div class="mb-3">
+    
+                            <label class="form-label">
+                                Hashtag Preferences
+                            </label>
+    
+                            <textarea class="form-control" id="prefHashtags" rows="2"
+                                placeholder="Describe the hashtags you prefer."></textarea>
+    
+                        </div>
+    
+                        <div class="mb-3">
+    
+                            <label class="form-label">
+                                Important Keywords
+                            </label>
+    
+                            <textarea class="form-control" id="prefKeywords" rows="2"
+                                placeholder="Example: nature photography, flowers, sunset"></textarea>
+    
+                            <small class="text-muted">
+                                Separate keywords with commas.
+                            </small>
+    
+                        </div>
+    
+                        <div class="mb-3">
+    
+                            <label class="form-label">
+                                Additional Content Instructions
+                            </label>
+    
+                            <textarea class="form-control" id="prefInstructions" rows="3"
+                                placeholder="Any additional rules the AI should follow."></textarea>
+    
+                        </div>
+    
+                        <div id="preferencesMessage" role="status"></div>
+    
+                    </div>
+    
+                    <div class="modal-footer">
+    
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+    
+                        <button type="submit" class="btn btn-primary-custom" id="savePreferencesButton">
+                            Save Preferences
+                        </button>
+    
+                    </div>
+    
+                </form>
+    
+            </div>
+    
+        </div>
+    
+    </div>
+
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/app/js/accounts.js"></script>

@@ -144,6 +144,14 @@ async function loadAccounts() {
                         </button>
 
                         <button
+                            class="action-button"
+                            title="Edit content preferences"
+                            onclick="openPreferencesModal(${account.id})"
+                        >
+                            <i class="bi bi-sliders"></i>
+                        </button>
+
+                        <button
                             class="action-button delete"
                             title="Delete account"
                             onclick="deleteAccount(${account.id})"
@@ -383,3 +391,237 @@ document.addEventListener("DOMContentLoaded", function () {
     loadAccounts();
 
 });
+
+// --------------------------------------------------
+// ACCOUNT CONTENT PREFERENCES
+// --------------------------------------------------
+
+const preferencesModalElement = document.getElementById(
+    "preferencesModal"
+);
+
+const preferencesModal = new bootstrap.Modal(
+    preferencesModalElement
+);
+
+const preferencesForm = document.getElementById(
+    "preferencesForm"
+);
+
+
+// Convert comma-separated text into an array.
+function convertTextToArray(value) {
+
+    return value
+        .split(",")
+        .map(item => item.trim())
+        .filter(Boolean);
+
+}
+
+
+// Convert an array into comma-separated text.
+function convertArrayToText(value) {
+
+    return Array.isArray(value)
+        ? value.join(", ")
+        : "";
+
+}
+
+
+// OPEN PREFERENCES MODAL
+
+async function openPreferencesModal(accountId) {
+
+    try {
+
+        const account = await requestAPI(
+            `/api/accounts/${accountId}`
+        );
+
+        const preferences = await requestAPI(
+            `/api/accounts/${accountId}/preferences`
+        );
+
+        document.getElementById(
+            "preferencesAccountId"
+        ).value = accountId;
+
+        document.getElementById(
+            "preferencesAccountName"
+        ).textContent = `@${account.username}`;
+
+        document.getElementById("prefNiche").value =
+            preferences.niche || "";
+
+        document.getElementById("prefAudience").value =
+            preferences.target_audience || "";
+
+        document.getElementById("prefStyle").value =
+            preferences.content_style || "";
+
+        document.getElementById("prefLanguage").value =
+            preferences.preferred_language || "English";
+
+        document.getElementById("prefTone").value =
+            preferences.preferred_tone || "natural";
+
+        document.getElementById("prefCategories").value =
+            convertArrayToText(preferences.content_categories);
+
+        document.getElementById("prefHashtags").value =
+            preferences.hashtag_preferences || "";
+
+        document.getElementById("prefKeywords").value =
+            convertArrayToText(preferences.keywords);
+
+        document.getElementById("prefInstructions").value =
+            preferences.content_instructions || "";
+
+        // Restore saved content formats.
+        document.querySelectorAll(
+            'input[name="prefFormats"]'
+        ).forEach(checkbox => {
+
+            checkbox.checked =
+                preferences.preferred_formats.includes(
+                    checkbox.value
+                );
+
+        });
+
+        document.getElementById(
+            "preferencesMessage"
+        ).textContent = "";
+
+        preferencesModal.show();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+// SAVE PREFERENCES
+
+preferencesForm.addEventListener(
+    "submit",
+    async function (event) {
+
+        event.preventDefault();
+
+        const accountId = document.getElementById(
+            "preferencesAccountId"
+        ).value;
+
+        const saveButton = document.getElementById(
+            "savePreferencesButton"
+        );
+
+        const message = document.getElementById(
+            "preferencesMessage"
+        );
+
+        const preferredFormats = Array.from(
+            document.querySelectorAll(
+                'input[name="prefFormats"]:checked'
+            )
+        ).map(checkbox => checkbox.value);
+
+        if (preferredFormats.length === 0) {
+
+            message.textContent =
+                "Select at least one preferred content format.";
+
+            message.className = "text-danger small";
+
+            return;
+
+        }
+
+        const preferences = {
+
+            niche: document.getElementById(
+                "prefNiche"
+            ).value.trim() || null,
+
+            target_audience: document.getElementById(
+                "prefAudience"
+            ).value.trim() || null,
+
+            content_style: document.getElementById(
+                "prefStyle"
+            ).value.trim() || null,
+
+            preferred_language: document.getElementById(
+                "prefLanguage"
+            ).value.trim() || "English",
+
+            preferred_tone: document.getElementById(
+                "prefTone"
+            ).value,
+
+            content_categories: convertTextToArray(
+                document.getElementById(
+                    "prefCategories"
+                ).value
+            ),
+
+            preferred_formats: preferredFormats,
+
+            hashtag_preferences: document.getElementById(
+                "prefHashtags"
+            ).value.trim() || null,
+
+            keywords: convertTextToArray(
+                document.getElementById(
+                    "prefKeywords"
+                ).value
+            ),
+
+            content_instructions: document.getElementById(
+                "prefInstructions"
+            ).value.trim() || null
+
+        };
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
+
+        try {
+
+            await requestAPI(
+                `/api/accounts/${accountId}/preferences`,
+                {
+                    method: "PUT",
+                    body: JSON.stringify(preferences)
+                }
+            );
+
+            message.textContent =
+                "Content preferences saved successfully.";
+
+            message.className = "text-success small";
+
+            setTimeout(() => {
+                preferencesModal.hide();
+            }, 700);
+
+        } catch (error) {
+
+            message.textContent = error.message;
+            message.className = "text-danger small";
+
+        } finally {
+
+            saveButton.disabled = false;
+            saveButton.textContent = "Save Preferences";
+
+        }
+
+    }
+);

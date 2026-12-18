@@ -1,5 +1,6 @@
 
 import sqlite3
+import json
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
@@ -20,7 +21,8 @@ from schemas import (
     AccountCreate,
     AccountUpdate,
     BrandCreate,
-    BrandUpdate
+    BrandUpdate,
+    AccountPreferencesUpdate
 )
 
 # Initialize database when application starts
@@ -39,6 +41,9 @@ app = FastAPI(
 
 # Directory containing uploaded images and videos
 UPLOADS_DIR = Path(__file__).resolve().parent / "uploads"
+
+# Create the directory before mounting it.
+UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Serve uploaded files through the /uploads URL
 app.mount(
@@ -455,6 +460,163 @@ def delete_brand(brand_id: int):
 
         return {
             "message": "Brand profile deleted successfully."
+        }
+
+    finally:
+        connection.close()
+
+# --------------------------------------------------
+# ACCOUNT CONTENT PREFERENCES
+# --------------------------------------------------
+
+@app.get("/api/accounts/{account_id}/preferences")
+def get_account_preferences(account_id: int):
+
+    connection = get_connection()
+
+    try:
+        cursor = connection.cursor()
+
+        # Confirm that the Instagram account exists.
+        cursor.execute(
+            """
+            SELECT id
+            FROM instagram_accounts
+            WHERE id = ?
+            """,
+            (account_id,)
+        )
+
+        if cursor.fetchone() is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Instagram account not found."
+            )
+
+        cursor.execute(
+            """
+            SELECT *
+            FROM account_preferences
+            WHERE account_id = ?
+            """,
+            (account_id,)
+        )
+
+        preferences = cursor.fetchone()
+
+        if preferences is None:
+            return {
+                "account_id": account_id,
+                "niche": "",
+                "target_audience": "",
+                "content_style": "",
+                "preferred_language": "English",
+                "preferred_tone": "natural",
+                "content_categories": [],
+                "preferred_formats": ["post", "reel", "story"],
+                "hashtag_preferences": "",
+                "keywords": [],
+                "content_instructions": ""
+            }
+
+        result = dict(preferences)
+
+        # Convert JSON strings back into Python lists.
+        result["content_categories"] = json.loads(
+            result["content_categories"] or "[]"
+        )
+
+        result["preferred_formats"] = json.loads(
+            result["preferred_formats"] or "[]"
+        )
+
+        result["keywords"] = json.loads(
+            result["keywords"] or "[]"
+        )
+
+        return result
+
+    finally:
+        connection.close()
+
+
+@app.put("/api/accounts/{account_id}/preferences")
+def update_account_preferences(
+    account_id: int,
+    preferences: AccountPreferencesUpdate
+):
+
+    connection = get_connection()
+
+    try:
+        cursor = connection.cursor()
+
+        cursor.execute(
+            """
+            SELECT id
+            FROM instagram_accounts
+            WHERE id = ?
+            """,
+            (account_id,)
+        )
+
+        if cursor.fetchone() is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Instagram account not found."
+            )
+
+        cursor.execute(
+            """
+            INSERT INTO account_preferences (
+                account_id,
+                niche,
+                target_audience,
+                content_style,
+                preferred_language,
+                preferred_tone,
+                content_categories,
+                preferred_formats,
+                hashtag_preferences,
+                keywords,
+                content_instructions
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+
+            ON CONFLICT(account_id)
+            DO UPDATE SET
+                niche = excluded.niche,
+                target_audience = excluded.target_audience,
+                content_style = excluded.content_style,
+                preferred_language = excluded.preferred_language,
+                preferred_tone = excluded.preferred_tone,
+                content_categories = excluded.content_categories,
+                preferred_formats = excluded.preferred_formats,
+                hashtag_preferences = excluded.hashtag_preferences,
+                keywords = excluded.keywords,
+                content_instructions = excluded.content_instructions,
+                updated_at = CURRENT_TIMESTAMP
+            """,
+            (
+                account_id,
+                preferences.niche,
+                preferences.target_audience,
+                preferences.content_style,
+                preferences.preferred_language,
+                preferences.preferred_tone,
+                json.dumps(preferences.content_categories),
+                json.dumps(preferences.preferred_formats),
+                preferences.hashtag_preferences,
+                json.dumps(preferences.keywords),
+                preferences.content_instructions
+            )
+        )
+
+        connection.commit()
+
+        return {
+            "message": "Account content preferences saved successfully.",
+            "account_id": account_id
         }
 
     finally:

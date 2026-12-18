@@ -431,6 +431,36 @@ def initialize_database():
             ON publishing_history(publishing_job_id)
         """)
 
+        # Stores content-generation preferences for each Instagram account.
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS account_preferences (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                account_id INTEGER NOT NULL UNIQUE,
+
+                niche TEXT,
+                target_audience TEXT,
+                content_style TEXT,
+
+                preferred_language TEXT NOT NULL DEFAULT 'English',
+                preferred_tone TEXT NOT NULL DEFAULT 'natural',
+
+                content_categories TEXT,
+                preferred_formats TEXT,
+
+                hashtag_preferences TEXT,
+                keywords TEXT,
+                content_instructions TEXT,
+
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (account_id)
+                    REFERENCES instagram_accounts(id)
+                    ON DELETE CASCADE
+            )
+        """)
+
         connection.commit()
 
     except sqlite3.Error:

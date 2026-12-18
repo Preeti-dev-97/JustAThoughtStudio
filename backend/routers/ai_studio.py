@@ -206,52 +206,165 @@ def validate_generation_references(data):
 
 
 # --------------------------------------------------
+# LOAD ACCOUNT CONTENT PREFERENCES
+# --------------------------------------------------
+
+def get_account_preferences(account_id):
+
+    connection = get_connection()
+
+    try:
+        cursor = connection.cursor()
+
+        cursor.execute(
+            """
+            SELECT *
+            FROM account_preferences
+            WHERE account_id = ?
+            """,
+            (account_id,)
+        )
+
+        preferences = cursor.fetchone()
+
+        if preferences is None:
+            return {}
+
+        result = dict(preferences)
+
+        result["content_categories"] = json.loads(
+            result["content_categories"] or "[]"
+        )
+
+        result["preferred_formats"] = json.loads(
+            result["preferred_formats"] or "[]"
+        )
+
+        result["keywords"] = json.loads(
+            result["keywords"] or "[]"
+        )
+
+        return result
+
+    finally:
+        connection.close()
+
+# --------------------------------------------------
 # BUILD AI PROMPT
 # --------------------------------------------------
 
 def build_generation_prompt(data):
 
+    preferences = get_account_preferences(data.account_id)
+
     instructions = data.instructions or "None"
+
+    # Use account preferences as defaults.
+    # Explicit selections in the AI Studio form take priority.
+    tone = data.tone or preferences.get(
+        "preferred_tone",
+        "natural"
+    )
+
+    language = data.language or preferences.get(
+        "preferred_language",
+        "English"
+    )
+
+    niche = preferences.get("niche") or "Not specified"
+
+    audience = preferences.get(
+        "target_audience"
+    ) or "General Instagram audience"
+
+    content_style = preferences.get(
+        "content_style"
+    ) or "Engaging and natural"
+
+    categories = ", ".join(
+        preferences.get("content_categories", [])
+    ) or "Not specified"
+
+    keywords = ", ".join(
+        preferences.get("keywords", [])
+    ) or "Not specified"
+
+    hashtag_preferences = preferences.get(
+        "hashtag_preferences"
+    ) or "Use relevant hashtags."
+
+    account_instructions = preferences.get(
+        "content_instructions"
+    ) or "None"
 
     return f"""
 You are an expert Instagram content creator and social media strategist.
 
-Create Instagram content using the following requirements.
+Create Instagram content specifically for the selected account.
 
-TOPIC:
+ACCOUNT IDENTITY:
+
+Niche:
+{niche}
+
+Target Audience:
+{audience}
+
+Content Style:
+{content_style}
+
+Preferred Content Categories:
+{categories}
+
+Important Keywords:
+{keywords}
+
+Hashtag Preferences:
+{hashtag_preferences}
+
+Account-Specific Instructions:
+{account_instructions}
+
+CONTENT REQUEST:
+
+Topic:
 {data.topic}
 
-CONTENT FORMAT:
+Content Format:
 {data.format}
 
-GENERATION TYPE:
+Generation Type:
 {data.generation_type}
 
-TONE:
-{data.tone}
+Tone:
+{tone}
 
-LANGUAGE:
-{data.language}
+Language:
+{language}
 
-ADDITIONAL INSTRUCTIONS:
+Additional Instructions:
 {instructions}
 
-NUMBER OF VARIATIONS:
+Number of Variations:
 {data.variation_count}
 
 REQUIREMENTS:
 
 1. Create exactly {data.variation_count} different variations.
-2. Make every variation original and engaging.
-3. Keep the content appropriate for Instagram.
-4. Follow the requested language and tone.
-5. Avoid unnecessary explanations outside the content.
-6. For hashtags, return relevant hashtags.
-7. For reel scripts, structure the caption field as a usable script.
-8. For carousel content, include slide-wise content in the caption field.
-9. For content ideas, provide a distinct idea in each variation.
+2. Follow the selected account's identity and niche.
+3. Make every variation original and engaging.
+4. Write for the specified target audience.
+5. Follow the requested language and tone.
+6. Naturally include relevant keywords.
+7. Avoid keyword stuffing.
+8. Follow the account's hashtag preferences.
+9. Do not invent facts or make misleading claims.
+10. Avoid unnecessary explanations outside the content.
+11. For reel scripts, provide a usable script.
+12. For carousel content, provide slide-wise content.
+13. For content ideas, provide distinct ideas.
 
-Return ONLY valid JSON in this exact structure:
+Return ONLY valid JSON in this structure:
 
 {{
     "variations": [

@@ -217,3 +217,43 @@
         font-size: 21px;
     }
 }
+
+/* =========================================
+   Account Preferences Modal - Scroll Fix
+========================================= */
+
+#preferencesModal .preferences-dialog {
+    height: calc(100% - 1rem);
+    max-height: calc(100vh - 2rem);
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+#preferencesModal .modal-content {
+    height: 100%;
+    max-height: calc(100vh - 2rem);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#preferencesModal .preferences-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#preferencesModal .preferences-form .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+#preferencesModal .modal-header,
+#preferencesModal .modal-footer {
+    flex-shrink: 0;
+}

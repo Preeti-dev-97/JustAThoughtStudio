@@ -1,7 +1,6 @@
 
 from typing import Literal
 from datetime import datetime
-from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -26,6 +25,59 @@ class AccountUpdate(InputModel):
     account_type: Literal["creator", "business"]
     is_active: bool
 
+# --------------------------------------------------
+# ACCOUNT CONTENT PREFERENCES
+# --------------------------------------------------
+
+class AccountPreferencesUpdate(InputModel):
+
+    niche: str | None = Field(default=None, max_length=200)
+
+    target_audience: str | None = Field(
+        default=None,
+        max_length=500
+    )
+
+    content_style: str | None = Field(
+        default=None,
+        max_length=500
+    )
+
+    preferred_language: str = Field(
+        default="English",
+        max_length=50
+    )
+
+    preferred_tone: str = Field(
+        default="natural",
+        max_length=50
+    )
+
+    content_categories: list[str] = Field(
+        default_factory=list,
+        max_length=30
+    )
+
+    preferred_formats: list[
+        Literal["post", "reel", "story", "carousel"]
+    ] = Field(
+        default_factory=lambda: ["post", "reel", "story"]
+    )
+
+    hashtag_preferences: str | None = Field(
+        default=None,
+        max_length=1000
+    )
+
+    keywords: list[str] = Field(
+        default_factory=list,
+        max_length=50
+    )
+
+    content_instructions: str | None = Field(
+        default=None,
+        max_length=2000
+    )
 
 # --------------------------------------------------
 # BRAND SCHEMAS
