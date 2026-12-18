@@ -1,0 +1,278 @@
+/* --------------------------------------------------
+   AI STUDIO PAGE
+-------------------------------------------------- */
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading h1 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+
+/* --------------------------------------------------
+   AI GENERATION FORM
+-------------------------------------------------- */
+
+#aiGenerationForm .form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+#aiGenerationForm .form-control,
+#aiGenerationForm .form-select {
+    font-size: 13px;
+    border-color: var(--border);
+}
+
+#aiGenerationForm .form-control:focus,
+#aiGenerationForm .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(117, 87, 217, 0.12);
+}
+
+#aiGenerationForm textarea {
+    resize: vertical;
+}
+
+
+/* --------------------------------------------------
+   GENERATE BUTTON
+-------------------------------------------------- */
+
+#aiGenerationForm .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+
+/* --------------------------------------------------
+   AI STATUS MESSAGE
+-------------------------------------------------- */
+
+.ai-status {
+    padding: 13px 16px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    font-size: 12px;
+    border: 1px solid transparent;
+    line-height: 1.6;
+}
+
+.ai-status.info {
+    background: #f0edff;
+    color: #6145bd;
+    border-color: #e3dcff;
+}
+
+.ai-status.success {
+    background: #eaf8ef;
+    color: #247943;
+    border-color: #d1efda;
+}
+
+.ai-status.error {
+    background: #fff0f0;
+    color: #bd3c3c;
+    border-color: #f5d5d5;
+}
+
+
+/* --------------------------------------------------
+   EMPTY RESULTS
+-------------------------------------------------- */
+
+.ai-results-empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 15px;
+}
+
+.ai-empty-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    margin: 0 auto 15px;
+}
+
+.ai-results-empty h6 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.ai-results-empty p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+}
+
+
+/* --------------------------------------------------
+   GENERATED VARIATION CARDS
+-------------------------------------------------- */
+
+.ai-variation-card {
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+    transition: 0.2s;
+}
+
+.ai-variation-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(37, 34, 56, 0.06);
+}
+
+.ai-variation-card.selected {
+    border: 2px solid var(--primary);
+    background: #fcfbff;
+}
+
+/* Variation heading */
+
+.ai-variation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.ai-variation-header h6 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 0;
+}
+
+
+/* Variation fields */
+
+.ai-variation-card .form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.ai-variation-card .form-control {
+    font-size: 13px;
+    border-color: var(--border);
+}
+
+.ai-variation-card .form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(117, 87, 217, 0.12);
+}
+
+.ai-variation-card textarea {
+    resize: vertical;
+}
+
+
+/* Variation actions */
+
+.ai-variation-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+
+/* Save to Content Studio */
+
+.ai-results-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+
+/* --------------------------------------------------
+   RESPONSIVE DESIGN
+-------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+    #aiGenerationForm .form-actions {
+        justify-content: stretch;
+    }
+
+    #aiGenerationForm .form-actions button {
+        width: 100%;
+    }
+
+    .ai-variation-header {
+        align-items: flex-start;
+    }
+
+    .ai-variation-actions {
+        flex-direction: column;
+    }
+
+    .ai-variation-actions button {
+        width: 100%;
+    }
+
+    .ai-results-footer button {
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .content-panel {
+        padding: 17px;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+
+    .ai-variation-card {
+        padding: 17px;
+    }
+
+}
+
+/* --------------------------------------------------
+   AI STUDIO WHITE CONTENT PANELS
+-------------------------------------------------- */
+
+.dashboard-content>.content-panel {
+    background-color: #ffffff !important;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 24px;
+    box-shadow: none;
+}
+
+/* Keep generated variation cards visually separate */
+.ai-variation-card {
+    background-color: #ffffff;
+}
+
+@media (max-width: 576px) {
+    .dashboard-content>.content-panel {
+        padding: 17px;
+    }
+}

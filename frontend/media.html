@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Media Library | Just a Thought Studio</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/app/css/style.css">
+    <link rel="stylesheet" href="/app/css/media.css">
+</head>
+
+<body>
+
+    <div class="app-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand-logo">
+                <div class="logo-icon">
+                    <i class="bi bi-lightbulb-fill"></i>
+                </div>
+
+                <div>
+                    <h5>Just a Thought</h5>
+                    <small>STUDIO</small>
+                </div>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="/app/" class="nav-link">
+                    <i class="bi bi-grid"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/app/accounts.html" class="nav-link">
+                    <i class="bi bi-instagram"></i>
+                    <span>Instagram Accounts</span>
+                </a>
+
+                <a href="/app/brands.html" class="nav-link">
+                    <i class="bi bi-briefcase"></i>
+                    <span>Brand Profiles</span>
+                </a>
+
+                <a href="/app/categories.html" class="nav-link">
+                    <i class="bi bi-tags"></i>
+                    <span>Categories</span>
+                </a>
+
+                <div class="sidebar-label mt-4">CONTENT</div>
+
+                <a href="/app/content.html" class="nav-link">
+                    <i class="bi bi-magic"></i>
+                    <span>Content Studio</span>
+                </a>
+
+                <a href="/app/media.html" class="nav-link active">
+                    <i class="bi bi-images"></i>
+                    <span>Media Library</span>
+                </a>
+
+                <a href="/app/planner.html" class="nav-link">
+                    <i class="bi bi-calendar3"></i>
+                    <span>Content Planner</span>
+                </a>
+
+                <a href="/app/approvals.html" class="nav-link">
+                    <i class="bi bi-clipboard-check"></i>
+                    <span>Approval Manager</span>
+                </a>
+
+                <a href="/app/ai-studio.html" class="nav-link">
+                    <i class="bi bi-stars"></i>
+                    <span>AI Studio</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="/app/settings.html" class="nav-link">
+                    <i class="bi bi-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <div class="sidebar-version">
+                    <span class="status-dot"></span>
+                    Local workspace
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <div>
+                        <h6 class="mb-0">Media Library</h6>
+                        <small class="text-muted">Manage your images and videos</small>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+                    <div class="user-avatar">JT</div>
+                </div>
+
+            </header>
+
+
+            <section class="dashboard-content">
+
+                <!-- Page heading -->
+                <div class="page-heading">
+
+                    <div>
+                        <p class="eyebrow">CONTENT MANAGEMENT</p>
+
+                        <h1>Media Library</h1>
+
+                        <p class="welcome-description">
+                            Store and organize images and videos for all your brands.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Media content will be added in upcoming steps -->
+                <!-- Upload media form -->
+                <div class="content-panel mb-4">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h5>Upload Media</h5>
+                            <p>Add images and videos to your media library.</p>
+                        </div>
+
+                        <div class="panel-icon">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                        </div>
+
+                    </div>
+
+                    <form id="mediaUploadForm">
+
+                        <div class="row g-3">
+
+                            <!-- Media file -->
+                            <div class="col-12">
+
+                                <label for="mediaFile" class="form-label">
+                                    Select image or video
+                                </label>
+
+                                <input type="file" class="form-control" id="mediaFile"
+                                    accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.mov,.webm" required>
+
+                                <div id="uploadPreview" class="mt-3"></div>
+
+                                <small class="text-muted">
+                                    Maximum file size: 100 MB.
+                                </small>
+
+                            </div>
+
+
+                            <!-- Title -->
+                            <div class="col-12 col-md-6">
+
+                                <label for="mediaTitle" class="form-label">
+                                    Media title
+                                </label>
+
+                                <input type="text" class="form-control" id="mediaTitle"
+                                    placeholder="e.g. Funny cat video" maxlength="200" required>
+
+                            </div>
+
+
+                            <!-- Brand -->
+                            <div class="col-12 col-md-6">
+
+                                <label for="mediaBrand" class="form-label">
+                                    Brand
+                                </label>
+
+                                <select class="form-select" id="mediaBrand">
+                                    <option value="">No brand selected</option>
+                                </select>
+
+                            </div>
+
+
+                            <!-- Category -->
+                            <div class="col-12 col-md-6">
+
+                                <label for="mediaCategory" class="form-label">
+                                    Category
+                                </label>
+
+                                <select class="form-select" id="mediaCategory" disabled>
+                                    <option value="">Select a brand first</option>
+                                </select>
+
+                            </div>
+
+
+                            <!-- Description -->
+                            <div class="col-12">
+
+                                <label for="mediaDescription" class="form-label">
+                                    Description
+                                </label>
+
+                                <textarea class="form-control" id="mediaDescription" rows="3"
+                                    placeholder="Add some details about this media..." maxlength="1000"></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit" class="btn btn-primary-custom">
+                                <i class="bi bi-cloud-arrow-up me-1"></i>
+                                Upload Media
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <div id="uploadMessage" role="status"></div>
+
+                </div>
+
+                <!-- INTERNET MEDIA SEARCH -->
+                <div class="content-panel mb-4">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h5>Find Media Online</h5>
+                            <p>Search images and videos from multiple free media sources.</p>
+                        </div>
+
+                        <div class="panel-icon">
+                            <i class="bi bi-globe"></i>
+                        </div>
+
+                    </div>
+
+                    <!-- Search Controls -->
+                    <form id="internetMediaSearchForm">
+
+                        <div class="row g-3 align-items-end">
+
+                            <!-- Keyword -->
+                            <div class="col-12 col-md-6">
+
+                                <label for="internetMediaKeyword" class="form-label">
+                                    Search Keyword
+                                </label>
+
+                                <input type="search" id="internetMediaKeyword" class="form-control"
+                                    placeholder="e.g. cute dogs, nature, sunset..." maxlength="200" required>
+
+                            </div>
+
+                            <!-- Source -->
+                            <div class="col-12 col-md-3">
+
+                                <label for="internetMediaSource" class="form-label">
+                                    Media Source
+                                </label>
+
+                                <select id="internetMediaSource" class="form-select">
+
+                                    <option value="all">All Sources</option>
+                                    <option value="openverse">Openverse</option>
+                                    <option value="wikimedia">Wikimedia Commons</option>
+                                    <option value="nasa">NASA</option>
+                                    <option value="internet_archive">Internet Archive</option>
+                                    <option value="pixabay">Pixabay</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Media Type -->
+                            <div class="col-12 col-md-3">
+
+                                <label for="internetMediaType" class="form-label">
+                                    Media Type
+                                </label>
+
+                                <select id="internetMediaType" class="form-select">
+
+                                    <option value="image">Images</option>
+                                    <option value="video">Videos</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Brand -->
+                            <div class="col-12 col-md-6">
+                                <label for="internetMediaBrand" class="form-label">
+                                    Brand
+                                </label>
+
+                                <select class="form-select" id="internetMediaBrand">
+                                    <option value="">No brand selected</option>
+                                </select>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="col-12 col-md-6">
+                                <label for="internetMediaCategory" class="form-label">
+                                    Category
+                                </label>
+
+                                <select class="form-select" id="internetMediaCategory" disabled>
+                                    <option value="">Select a brand first</option>
+                                </select>
+                            </div>
+
+                            <!-- Search Button -->
+                            <div class="col-12">
+
+                                <button type="submit" id="internetMediaSearchButton" class="btn btn-primary-custom">
+
+                                    <i class="bi bi-search me-1"></i>
+                                    Search Online
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                    <!-- Search Status -->
+                    <div id="internetMediaSearchMessage" class="small mt-3" role="status" aria-live="polite">
+                    </div>
+
+                    <!-- Search Results Summary -->
+                    <div id="internetMediaResultsSummary"
+                        class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4 mb-3">
+
+                        <p class="text-muted small mb-0">
+                            Search results will appear here.
+                        </p>
+
+                    </div>
+
+                    <!-- Search Results -->
+                    <div id="internetMediaResults" class="row g-3">
+
+                    </div>
+
+                </div>
+                <!-- END INTERNET MEDIA SEARCH -->
+
+
+                <!-- Media listing placeholder -->
+                <div class="content-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h5>Your Media</h5>
+                            <p>Your uploaded images and videos will appear here.</p>
+                        </div>
+
+                        <div class="panel-icon">
+                            <i class="bi bi-images"></i>
+                        </div>
+
+                    </div>
+                    <!-- MEDIA FILTERS -->
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-md-3">
+                            <label for="filterMediaType" class="form-label">
+                                Media Type
+                            </label>
+
+                            <select id="filterMediaType" class="form-select">
+                                <option value="">All Media</option>
+                                <option value="image">Images</option>
+                                <option value="video">Videos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="filterSourceType" class="form-label">
+                                Source Type
+                            </label>
+
+                            <select id="filterSourceType" class="form-select">
+                                <option value="">All Sources</option>
+                                <option value="upload">Upload</option>
+                                <option value="internet">Internet</option>
+                                <option value="ai">AI Generated</option>
+                                <option value="mixed">Mixed</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="filterBrand" class="form-label">
+                                Brand
+                            </label>
+
+                            <select id="filterBrand" class="form-select">
+                                <option value="">All Brands</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="searchMedia" class="form-label">
+                                Search Media
+                            </label>
+
+                            <input type="search" id="searchMedia" class="form-control" placeholder="Search by title...">
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                        <p id="mediaCount" class="text-muted small mb-0">
+                            Loading media...
+                        </p>
+
+                        <button type="button" id="clearMediaFilters" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-x-circle me-1"></i>
+                            Clear Filters
+                        </button>
+
+                    </div>
+
+
+                    <div id="mediaContainer" class="row g-3">
+
+                        <div class="col-12 empty-state">
+                            <i class="bi bi-images"></i>
+                            Your media library is empty.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- MEDIA DETAILS MODAL -->
+    <div class="modal fade" id="viewMediaModal" tabindex="-1" aria-labelledby="viewMediaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="viewMediaModalLabel">
+                        Media Details
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="viewMediaContent">
+                        Loading media details...
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT MEDIA MODAL -->
+    <div class="modal fade" id="editMediaModal" tabindex="-1" aria-labelledby="editMediaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editMediaModalLabel">
+                        Edit Media Details
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <form id="editMediaForm">
+
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label for="editMediaTitle" class="form-label">
+                                Title
+                            </label>
+
+                            <input type="text" id="editMediaTitle" class="form-control" maxlength="200" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="editMediaDescription" class="form-label">
+                                Description
+                            </label>
+
+                            <textarea id="editMediaDescription" class="form-control" rows="3"
+                                maxlength="1000"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="editMediaSourceType" class="form-label">
+                                Source Type
+                            </label>
+
+                            <select id="editMediaSourceType" class="form-select" required>
+                                <option value="upload">Upload</option>
+                                <option value="internet">Internet</option>
+                                <option value="ai">AI Generated</option>
+                                <option value="mixed">Mixed</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="editMediaSourceUrl" class="form-label">
+                                Source URL
+                            </label>
+
+                            <input type="url" id="editMediaSourceUrl" class="form-control" maxlength="2000"
+                                placeholder="https://example.com">
+                        </div>
+
+                        <div id="editMediaMessage" class="small"></div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="btn btn-primary-custom">
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/app/js/media.js"></script>
+
+</body>
+
+</html>

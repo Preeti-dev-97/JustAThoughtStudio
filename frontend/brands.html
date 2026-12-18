@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Brand Profiles | Just a Thought Studio</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/app/css/style.css">
+    <link rel="stylesheet" href="/app/css/brands.css">
+</head>
+
+<body>
+
+    <div class="app-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand-logo">
+                <div class="logo-icon">
+                    <i class="bi bi-lightbulb-fill"></i>
+                </div>
+
+                <div>
+                    <h5>Just a Thought</h5>
+                    <small>STUDIO</small>
+                </div>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="/app/" class="nav-link">
+                    <i class="bi bi-grid"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/app/accounts.html" class="nav-link">
+                    <i class="bi bi-instagram"></i>
+                    <span>Instagram Accounts</span>
+                </a>
+
+                <a href="/app/brands.html" class="nav-link active">
+                    <i class="bi bi-briefcase"></i>
+                    <span>Brand Profiles</span>
+                </a>
+
+                <a href="/app/categories.html" class="nav-link">
+                    <i class="bi bi-tags"></i>
+                    <span>Categories</span>
+                </a>
+
+                <div class="sidebar-label mt-4">CONTENT</div>
+
+                <a href="/app/content.html" class="nav-link">
+                    <i class="bi bi-magic"></i>
+                    <span>Content Studio</span>
+                </a>
+
+                <a href="/app/media.html" class="nav-link">
+                    <i class="bi bi-images"></i>
+                    <span>Media Library</span>
+                </a>
+
+                <a href="/app/planner.html" class="nav-link">
+                    <i class="bi bi-calendar3"></i>
+                    <span>Content Planner</span>
+                </a>
+
+                <a href="/app/approvals.html" class="nav-link">
+                    <i class="bi bi-clipboard-check"></i>
+                    <span>Approval Manager</span>
+                </a>
+
+                <a href="/app/ai-studio.html" class="nav-link">
+                    <i class="bi bi-stars"></i>
+                    <span>AI Studio</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="/app/settings.html" class="nav-link">
+                    <i class="bi bi-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <div class="sidebar-version">
+                    <span class="status-dot"></span>
+                    Local workspace
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <div>
+                        <h6 class="mb-0">Brand Profiles</h6>
+                        <small class="text-muted">Manage your brands</small>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+                    <div class="user-avatar">JT</div>
+                </div>
+
+            </header>
+
+
+            <section class="dashboard-content">
+
+                <!-- Page heading -->
+                <div class="page-heading">
+
+                    <div>
+                        <p class="eyebrow">BRAND MANAGEMENT</p>
+
+                        <h1>Brand Profiles</h1>
+
+                        <p class="welcome-description">
+                            Organize different content identities in one workspace.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Create brand form -->
+                <div class="content-panel mb-4">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h5>Create Brand Profile</h5>
+                            <p>Add a new brand to your workspace.</p>
+                        </div>
+
+                        <div class="panel-icon">
+                            <i class="bi bi-briefcase"></i>
+                        </div>
+
+                    </div>
+
+
+                    <form id="brandForm">
+
+                        <div class="row g-3">
+
+                            <div class="col-12 col-md-6">
+
+                                <label for="brandName" class="form-label">
+                                    Brand name
+                                </label>
+
+                                <input type="text" class="form-control" id="brandName" placeholder="e.g. Just a Thought"
+                                    maxlength="100" required>
+
+                            </div>
+
+
+                            <div class="col-12 col-md-6">
+
+                                <label for="brandNiche" class="form-label">
+                                    Brand niche
+                                </label>
+
+                                <input type="text" class="form-control" id="brandNiche"
+                                    placeholder="e.g. Lifestyle, Entertainment" maxlength="100">
+
+                            </div>
+
+
+                            <div class="col-12">
+
+                                <label for="brandDescription" class="form-label">
+                                    Description
+                                </label>
+
+                                <textarea class="form-control" id="brandDescription" rows="3"
+                                    placeholder="Describe the purpose and content of this brand..."
+                                    maxlength="500"></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit" class="btn btn-primary-custom">
+                                <i class="bi bi-plus-lg me-1"></i>
+                                Create Brand
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <div id="formMessage" class="mt-3" role="status"></div>
+
+                </div>
+
+
+                <!-- Brand listing -->
+                <div class="content-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h5>Your Brand Profiles</h5>
+                            <p id="brandSummary">Loading brands...</p>
+                        </div>
+
+                        <button class="btn btn-outline-custom" id="refreshButton">
+                            <i class="bi bi-arrow-clockwise me-1"></i>
+                            Refresh
+                        </button>
+
+                    </div>
+
+
+                    <div id="brandsContainer" class="row g-3">
+
+                        <div class="col-12 text-center py-4">
+                            Loading brands...
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Edit brand modal -->
+    <div class="modal fade" id="editBrandModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">Edit Brand Profile</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+
+                <form id="editBrandForm">
+
+                    <div class="modal-body">
+
+                        <input type="hidden" id="editBrandId">
+
+
+                        <div class="mb-3">
+
+                            <label for="editBrandName" class="form-label">
+                                Brand name
+                            </label>
+
+                            <input type="text" class="form-control" id="editBrandName" maxlength="100" required>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label for="editBrandNiche" class="form-label">
+                                Brand niche
+                            </label>
+
+                            <input type="text" class="form-control" id="editBrandNiche" maxlength="100">
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label for="editBrandDescription" class="form-label">
+                                Description
+                            </label>
+
+                            <textarea class="form-control" id="editBrandDescription" rows="3"
+                                maxlength="500"></textarea>
+
+                        </div>
+
+                        <div id="editFormMessage" role="status"></div>
+
+                    </div>
+
+
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="btn btn-primary-custom">
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/app/js/brands.js"></script>
+
+</body>
+
+</html>

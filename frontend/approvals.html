@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Approval Manager | Just a Thought Studio</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/app/css/style.css">
+    <link rel="stylesheet" href="/app/css/approvals.css">
+</head>
+
+<body>
+
+    <div class="app-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand-logo">
+                <div class="logo-icon">
+                    <i class="bi bi-lightbulb-fill"></i>
+                </div>
+
+                <div>
+                    <h5>Just a Thought</h5>
+                    <small>STUDIO</small>
+                </div>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="/app/" class="nav-link">
+                    <i class="bi bi-grid"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/app/accounts.html" class="nav-link">
+                    <i class="bi bi-instagram"></i>
+                    <span>Instagram Accounts</span>
+                </a>
+
+                <a href="/app/brands.html" class="nav-link">
+                    <i class="bi bi-briefcase"></i>
+                    <span>Brand Profiles</span>
+                </a>
+
+                <a href="/app/categories.html" class="nav-link">
+                    <i class="bi bi-tags"></i>
+                    <span>Categories</span>
+                </a>
+
+                <div class="sidebar-label mt-4">CONTENT</div>
+
+                <a href="/app/content.html" class="nav-link">
+                    <i class="bi bi-magic"></i>
+                    <span>Content Studio</span>
+                </a>
+
+                <a href="/app/media.html" class="nav-link">
+                    <i class="bi bi-images"></i>
+                    <span>Media Library</span>
+                </a>
+
+                <a href="/app/planner.html" class="nav-link">
+                    <i class="bi bi-calendar3"></i>
+                    <span>Content Planner</span>
+                </a>
+
+                <a href="/app/approvals.html" class="nav-link active">
+                    <i class="bi bi-clipboard-check"></i>
+                    <span>Approval Manager</span>
+                </a>
+
+                <a href="/app/ai-studio.html" class="nav-link">
+                    <i class="bi bi-stars"></i>
+                    <span>AI Studio</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="/app/settings.html" class="nav-link">
+                    <i class="bi bi-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <div class="sidebar-version">
+                    <span class="status-dot"></span>
+                    Local workspace
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <div>
+                        <h6 class="mb-0">Approval Manager</h6>
+                        <small class="text-muted">Review and manage your content</small>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+                    <div class="user-avatar">JT</div>
+                </div>
+
+            </header>
+
+
+            <section class="dashboard-content">
+
+                <!-- Page heading -->
+                <div class="page-heading approval-page-heading">
+
+                    <div>
+                        <div class="eyebrow">CONTENT WORKFLOW</div>
+
+                        <h1>Approval Manager</h1>
+
+                        <p class="welcome-description">
+                            Review content before it moves to your publishing workflow.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary-custom" id="showSubmitFormBtn">
+                        <i class="bi bi-plus-lg me-2"></i>
+                        Submit for Approval
+                    </button>
+
+                </div>
+
+
+                <!-- Summary cards -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-6 col-xl-3">
+                        <div class="summary-card">
+                            <div class="summary-card-top">
+                                <span>Total Requests</span>
+                                <div class="summary-icon purple">
+                                    <i class="bi bi-clipboard-data"></i>
+                                </div>
+                            </div>
+                            <h3 id="totalApprovals">0</h3>
+                            <small>All approval requests</small>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-xl-3">
+                        <div class="summary-card">
+                            <div class="summary-card-top">
+                                <span>Pending</span>
+                                <div class="summary-icon orange">
+                                    <i class="bi bi-hourglass-split"></i>
+                                </div>
+                            </div>
+                            <h3 id="pendingApprovals">0</h3>
+                            <small>Waiting for review</small>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-xl-3">
+                        <div class="summary-card">
+                            <div class="summary-card-top">
+                                <span>Approved</span>
+                                <div class="summary-icon green">
+                                    <i class="bi bi-check-circle"></i>
+                                </div>
+                            </div>
+                            <h3 id="approvedApprovals">0</h3>
+                            <small>Ready for next steps</small>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-xl-3">
+                        <div class="summary-card">
+                            <div class="summary-card-top">
+                                <span>Rejected</span>
+                                <div class="summary-icon blue">
+                                    <i class="bi bi-x-circle"></i>
+                                </div>
+                            </div>
+                            <h3 id="rejectedApprovals">0</h3>
+                            <small>Needs improvement</small>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Submit content form -->
+                <div class="content-panel approval-submit-panel d-none" id="approvalSubmitPanel">
+
+                    <div class="panel-heading">
+                        <div class="panel-icon">
+                            <i class="bi bi-send"></i>
+                        </div>
+
+                        <div>
+                            <h5>Submit Content for Approval</h5>
+                            <p>Select an existing content draft to send for review.</p>
+                        </div>
+                    </div>
+
+                    <form id="approvalSubmitForm">
+
+                        <div class="mb-3">
+                            <label for="approvalContentSelect" class="form-label">
+                                Select Content
+                            </label>
+
+                            <select class="form-select" id="approvalContentSelect" required>
+                                <option value="">Choose content</option>
+                            </select>
+
+                            <small class="text-muted">
+                                Only content that can be submitted will be displayed.
+                            </small>
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="submit" class="btn btn-primary-custom" id="submitApprovalBtn">
+                                <i class="bi bi-send me-2"></i>
+                                Submit for Approval
+                            </button>
+
+                            <button type="button" class="btn btn-outline-custom" id="cancelSubmitFormBtn">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Filters -->
+                <div class="content-panel approval-filter-panel mb-4">
+
+                    <div class="row g-3 align-items-end">
+
+                        <div class="col-md-5">
+                            <label for="approvalAccountFilter" class="form-label">
+                                Instagram Account
+                            </label>
+
+                            <select class="form-select" id="approvalAccountFilter">
+                                <option value="">All accounts</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-5">
+                            <label for="approvalStatusFilter" class="form-label">
+                                Approval Status
+                            </label>
+
+                            <select class="form-select" id="approvalStatusFilter">
+                                <option value="">All statuses</option>
+                                <option value="pending">Pending</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <button class="btn btn-outline-custom w-100" id="resetApprovalFiltersBtn">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i>
+                                Reset
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Approval list -->
+                <div class="content-panel approval-list-panel">
+
+                    <div class="panel-heading approval-list-heading">
+
+                        <div>
+                            <div class="panel-icon">
+                                <i class="bi bi-list-check"></i>
+                            </div>
+
+                            <div>
+                                <h5>Approval Requests</h5>
+                                <p>Review submitted content and its feedback.</p>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-outline-custom btn-sm" id="refreshApprovalsBtn">
+                            <i class="bi bi-arrow-clockwise me-1"></i>
+                            Refresh
+                        </button>
+
+                    </div>
+
+                    <div id="approvalList" class="approval-list">
+
+                        <div class="approval-loading">
+                            <div class="spinner-border spinner-border-sm"></div>
+                            Loading approval requests...
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Review modal -->
+    <div class="modal fade" id="approvalReviewModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="approvalReviewTitle">
+                        Review Content
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <form id="approvalReviewForm">
+
+                    <div class="modal-body">
+
+                        <input type="hidden" id="reviewApprovalId">
+
+                        <input type="hidden" id="reviewAction">
+
+                        <p class="text-muted small" id="reviewDescription"></p>
+
+                        <label for="reviewNotes" class="form-label">
+                            Review Notes
+                        </label>
+
+                        <textarea class="form-control" id="reviewNotes" rows="4" maxlength="1000"
+                            placeholder="Write your feedback here..."></textarea>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="btn btn-primary-custom" id="confirmReviewBtn">
+                            Confirm
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/app/js/app.js"></script>
+    <script src="/app/js/approvals.js"></script>
+
+</body>
+
+</html>
